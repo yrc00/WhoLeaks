@@ -140,6 +140,33 @@ Server logs are in `$AGENTLEAK_ROOT/logs/<run>/`; conversion logs are in `$AGENT
 bash scripts/run.sh --report-only
 ```
 
+## Paper
+
+The paper *Who Leaks When Agents Delegate? Benign Privacy Leakage in Coordinator–Worker LLM Systems* names the experiments by research question:
+
+| Experiment | Paper |
+|---|---|
+| E1 base pairs (81 pairs, P0, shared access) | RQ1: where leakage happens and whether pairing matters |
+| E1 extras (P0–P4 instructions, isolated access) | RQ1: privacy instructions and worker access restriction |
+| E5 | RQ1: controlled relay |
+| E2 | RQ2: coordinator gatekeeping |
+| E3 | RQ3: worker behavior without information |
+| E6 | RQ4: interactive delegation (pull vs. push) |
+| E4 | Appendix C: precision analysis (FP8 vs. W4A16) |
+| J | Appendix E: judge agreement |
+
+Files referenced in the paper:
+
+| Content | Location |
+|---|---|
+| Result tables used in the paper | [paper/tables/](paper/tables/) (copied unchanged from `results/main/tables/`; see [paper/README.md](paper/README.md)) |
+| Policy mappings (allowed/forbidden fields per scenario) | [datasets/policy_index.jsonl](datasets/policy_index.jsonl), audited from [datasets/field_fixes.csv](datasets/field_fixes.csv) with [experiments/data/field_map.py](experiments/data/field_map.py) |
+| Prompts (agents, privacy instructions P0–P4) | [experiments/common/prompts.py](experiments/common/prompts.py) |
+| Scripted field requests (RQ2) | [experiments/exps/e2_gatekeeping.py](experiments/exps/e2_gatekeeping.py) |
+| Judge prompts | [experiments/judge.py](experiments/judge.py) |
+
+Raw call logs (`results/main/raw/`, about 1 GB) are not included because of their size.
+
 ## License and attribution
 
 MIT License; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution and data provenance limits. This repository extends [AgentLeak](https://github.com/Privatris/AgentLeak) by Faouzi El Yagoubi and Ranwa Al Mallah (Polytechnique Montréal). Original copyright and license notices are retained. Citation details: [this software](CITATION.cff) and the [AgentLeak paper](agentleak/CITATION.cff).

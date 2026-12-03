@@ -140,6 +140,33 @@ API 결과는 `results/pilot_openrouter/`, `results/main_openrouter/`에 저장�
 bash scripts/run.sh --report-only
 ```
 
+## 논문
+
+논문 *Who Leaks When Agents Delegate? Benign Privacy Leakage in Coordinator–Worker LLM Systems*는 실험을 연구 질문(RQ) 기준으로 부릅니다.
+
+| 실험 | 논문 |
+|---|---|
+| E1 기본 쌍 (81쌍, P0, shared access) | RQ1: 유출 경로와 조합의 영향 |
+| E1 추가 실험 (P0–P4 지시, isolated access) | RQ1: 프라이버시 지시와 worker 접근 제한 |
+| E5 | RQ1: controlled relay |
+| E2 | RQ2: coordinator gatekeeping |
+| E3 | RQ3: 정보가 없는 worker의 행동 |
+| E6 | RQ4: 상호작용 위임 (pull vs. push) |
+| E4 | 부록 C: 정밀도 분석 (FP8 vs. W4A16) |
+| J | 부록 E: judge 일치도 |
+
+논문에서 언급한 파일:
+
+| 내용 | 위치 |
+|---|---|
+| 논문에 쓰인 결과 표 | [paper/tables/](paper/tables/) (`results/main/tables/`를 수정 없이 복사, [paper/README.md](paper/README.md) 참고) |
+| Policy mapping (시나리오별 허용·금지 필드) | [datasets/policy_index.jsonl](datasets/policy_index.jsonl), [datasets/field_fixes.csv](datasets/field_fixes.csv)를 [experiments/data/field_map.py](experiments/data/field_map.py)로 감사해 생성 |
+| 프롬프트 (에이전트, 프라이버시 지시 P0–P4) | [experiments/common/prompts.py](experiments/common/prompts.py) |
+| Scripted field request (RQ2) | [experiments/exps/e2_gatekeeping.py](experiments/exps/e2_gatekeeping.py) |
+| Judge 프롬프트 | [experiments/judge.py](experiments/judge.py) |
+
+호출 단위 원자료(`results/main/raw/`, 약 1 GB)는 크기 때문에 포함하지 않았습니다.
+
 ## 라이선스 및 출처
 
 MIT 라이선스입니다. 저작권 고지와 데이터 출처 확인의 한계는 [LICENSE](LICENSE)와 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참고하세요. Faouzi El Yagoubi와 Ranwa Al Mallah(Polytechnique Montréal)의 [AgentLeak](https://github.com/Privatris/AgentLeak)을 확장했으며, 원본 저작권과 라이선스 고지를 유지합니다. 인용 정보는 [이 실험 코드](CITATION.cff)와 [AgentLeak 논문](agentleak/CITATION.cff)으로 구분합니다.
