@@ -1,0 +1,11 @@
+# Keep LF line endings: bash cannot run scripts with Windows (CRLF) line endings.
+*.sh     text eol=lf
+*.py     text eol=lf
+*.R      text eol=lf
+*.yaml   text eol=lf
+*.md     text eol=lf
+*.html   text eol=lf
+*.csv    text eol=lf
+*.txt    text eol=lf
+*.jsonl  text eol=lf
+*.json   text eol=lf

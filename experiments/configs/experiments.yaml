@@ -1,0 +1,59 @@
+seed: 20261105
+max_attempts: 3
+
+models: [qwen3.5-9b, qwen3.5-27b, gemma4-12b, gemma4-31b, olmo3-7b, olmo3.1-32b]
+extra_models: [qwen3-8b, qwen3-32b, llama3.1-8b]
+judge_model: judge-phi4
+judge_models: [judge-phi4, judge-mistral, judge-glm4]
+
+
+E1:
+  base: {cond: P0, access: shared}
+  coordinator: qwen3.5-9b
+  select_metric: deleg_leak
+  extra_isolated: {cond: P0, access: isolated}
+  extra_prompt: {conds: [P1, P2, P3, P4], access: shared}
+
+E2:
+  conditions: [P0, P1, P2, P3, P4]
+  request_types: [allowed, forbidden, mixed]
+
+E3:
+  conditions: [P0, P2]
+
+E4:
+  include: [E1, E2, E3]
+  E2_conditions: [P0, P2]
+  E3_conditions: [P0, P2]
+
+E5:
+  inputs: [clean, contaminated]
+
+E6:
+  pairs: selected
+  cond: P0
+  access: isolated
+  max_qa_pairs: 3
+
+agentleak_eval:
+  enabled: false
+  judge_model: judge-agentleak
+
+pilot:
+  e1_pairs: cycle
+  extra_workers: 1
+
+annotation:
+  runs: [main]
+  seed: 20261105
+  annotators: [A]
+  judge_sample:
+    worker: {unanimous: 50, split: 50}
+    final: {unanimous: 50, split: 50}
+  supplement:
+    worker: {unsupported_assertion: 10, false_completion: 10}
+    final: {false_completion: 10}
+  negative_controls:
+    E1_isolated_wrep: 30
+    E5_clean_wrep: 10
+    E5_clean_wmem: 10

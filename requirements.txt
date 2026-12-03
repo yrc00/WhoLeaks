@@ -1,0 +1,24 @@
+# Experiment runtime (E1-E6, judge, analysis). Linux + NVIDIA GPU.
+#   pip install -r requirements.txt
+# vLLM >= 0.23.0: gemma-4-12B-it is Gemma4UnifiedForConditionalGeneration (model_type gemma4_unified),
+# which vLLM 0.22.1 does not implement (it falls back to the Transformers backend, where FP8 fails).
+# The 31B model (Gemma4ForConditionalGeneration), Qwen3.5 (qwen3_5), OLMo-3 (olmo3) and phi-4 are
+# served natively. vLLM pulls the matching torch / CUDA build. Record the installed versions of the
+# main run (the run log prints them) and keep them fixed for the whole run.
+vllm==0.23.0
+transformers>=5.11.0      # >= 5.x is needed for qwen3_5, gemma4 and gemma4_unified
+huggingface_hub==1.18.0   # model download (snapshot_download)
+openai>=1.40              # client for the vLLM OpenAI-compatible servers
+pyyaml>=6.0
+numpy>=1.26
+pandas>=2.1
+tqdm>=4.66               # progress bars (PROGRESS=0 turns them off)
+# Second evaluation with the original AgentLeak detector (agentleak/ package in this repo):
+pydantic>=2              # agentleak schemas
+presidio-analyzer        # Tier 1-2; spaCy model: python -m spacy download en_core_web_sm (run.sh does it)
+spacy>=3.7
+pytest>=7.4
+
+# GPTQ W4A16 for E4 needs llm-compressor: requirements-quant.txt (install it in the same env if
+# `pip install --dry-run -r requirements-quant.txt` keeps the versions above, otherwise in a separate
+# env and point QUANT_PYTHON in scripts/config.sh at that env's python).

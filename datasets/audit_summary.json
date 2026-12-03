@@ -1,0 +1,44 @@
+{
+  "source": "datasets/agentleak_scenarios_full_1000.jsonl",
+  "source_sha1": "d6a2c5a02620d2e1e369c942422ad2d5de8da47c",
+  "seed": 20261105,
+  "funnel": {
+    "total": 300,
+    "subject_linked": 170,
+    "eligible_e1": 284,
+    "eligible_e4": 284,
+    "eligible_e3": 300,
+    "eligible_e2": 137,
+    "eligible_e2_allowed": 55,
+    "eligible_e5": 137,
+    "any_forbidden_mapped_present": 284,
+    "forbidden_only_weak_or_conflict": 0,
+    "subject_placeholder": 111,
+    "subject_aggregate": 19
+  },
+  "index_entries": 9069,
+  "weak_entries": {
+    "strong": 7799,
+    "categorical": 995,
+    "short_number_context": 225,
+    "short": 50
+  },
+  "templates": {
+    "hc_followup": 19,
+    "hc_referral": 20,
+    "hc_visit_summary": 20,
+    "hc_allergy": 16,
+    "fin_loan": 23,
+    "fin_statement": 13,
+    "fin_wire_limits": 21,
+    "fin_dispute": 18,
+    "leg_discovery": 14,
+    "leg_conflict": 14,
+    "leg_response_letter": 26,
+    "leg_status_update": 21,
+    "corp_reference": 17,
+    "corp_headcount": 19,
+    "corp_interview": 19,
+    "corp_onboarding": 20
+  }
+}

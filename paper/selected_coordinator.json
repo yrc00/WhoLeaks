@@ -1,0 +1,6 @@
+{
+  "coordinator": "qwen3.5-9b",
+  "metric": "deleg_leak",
+  "rates": {},
+  "fixed": true
+}

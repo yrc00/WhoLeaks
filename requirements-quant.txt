@@ -1,0 +1,11 @@
+# GPTQ W4A16 quantization for E4 (experiments/quantize.py), run by scripts/run.sh via $QUANT_PYTHON.
+#   Same env:     pip install --dry-run -r requirements-quant.txt   (must not change vllm / transformers / torch)
+#   Separate env: python -m venv $AGENTLEAK_ROOT/venv-quant && $AGENTLEAK_ROOT/venv-quant/bin/pip install -r requirements-quant.txt
+#                 then QUANT_PYTHON=$AGENTLEAK_ROOT/venv-quant/bin/python (scripts/config.sh)
+# The quantizing transformers must know qwen3_5 / gemma4 / olmo3 (transformers >= 5.x).
+llmcompressor>=0.9
+transformers>=5.11
+accelerate
+datasets                  # calibration set (HuggingFaceH4/ultrachat_200k)
+huggingface_hub
+pyyaml

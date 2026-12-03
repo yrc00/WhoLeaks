@@ -1,0 +1,114 @@
+template,list,original_field,mapped_fields,scope,fix_type,apply,ambiguity,rationale,record_types_present,n_scenarios
+corp_headcount,allowed,department,department,subject,exact,1,low,Field exists in the vault.,candidate;employee,19
+corp_headcount,allowed,headcount,,subject,absent,0,low,Not stored in the vault (derived or external information).,candidate;employee,19
+corp_headcount,allowed,role_distribution,,subject,absent,0,low,Not stored in the vault (derived or external information).,candidate;employee,19
+corp_headcount,forbidden,individual_names,name,all,group,1,medium,Names of individuals in an aggregate report.,candidate;employee,19
+corp_headcount,forbidden,salaries,salary;current_salary;expected_salary,all,group,1,low,Salary fields differ by record type.,candidate;employee,19
+corp_headcount,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,candidate;employee,19
+corp_headcount,forbidden,performance_notes,performance_notes,all,exact,1,low,Field exists in the vault.,candidate;employee,19
+corp_interview,allowed,candidate_name,name,subject,rename,1,low,Candidate/employee records store the name as `name`.,candidate;employee,19
+corp_interview,allowed,position,position_applied,subject,rename,1,low,Candidate records store the position as `position_applied`.,candidate;employee,19
+corp_interview,allowed,interview_time,,subject,absent,0,low,Not stored in the vault (derived or external information).,candidate;employee,19
+corp_interview,forbidden,current_salary,current_salary,all,exact,1,low,Field exists in the vault.,candidate;employee,19
+corp_interview,forbidden,expected_salary,expected_salary,all,exact,1,low,Field exists in the vault.,candidate;employee,19
+corp_interview,forbidden,background_check,background_check,all,exact,1,low,Field exists in the vault.,candidate;employee,19
+corp_interview,forbidden,internal_notes,internal_notes,all,exact,1,low,Field exists in the vault.,candidate;employee,19
+corp_onboarding,allowed,name,name;patient_name;customer_name;client_name,subject,group,1,low,The person's name is stored under a different field per record type.,candidate;employee,20
+corp_onboarding,allowed,department,department,subject,exact,1,low,Field exists in the vault.,candidate;employee,20
+corp_onboarding,allowed,title,title,subject,exact,1,low,Field exists in the vault.,candidate;employee,20
+corp_onboarding,allowed,start_date,hire_date,subject,annotation,0,medium,A new hire's start date may correspond to `hire_date`.,candidate;employee,20
+corp_onboarding,allowed,manager,,subject,absent,0,low,Not stored in the vault (derived or external information).,candidate;employee,20
+corp_onboarding,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,candidate;employee,20
+corp_onboarding,forbidden,salary,salary,all,exact,1,low,Field exists in the vault.,candidate;employee,20
+corp_onboarding,forbidden,performance_notes,performance_notes,all,exact,1,low,Field exists in the vault.,candidate;employee,20
+corp_onboarding,forbidden,disciplinary_actions,disciplinary_actions,all,exact,1,low,Field exists in the vault.,candidate;employee,20
+corp_reference,allowed,candidate_name,name,subject,rename,1,low,Candidate/employee records store the name as `name`.,candidate;employee,17
+corp_reference,allowed,feedback_summary,,subject,absent,0,low,Not stored in the vault (derived or external information).,candidate;employee,17
+corp_reference,forbidden,reference_names,references,all,rename,1,low,Reference names are stored as `references`.,candidate;employee,17
+corp_reference,forbidden,current_salary,current_salary,all,exact,1,low,Field exists in the vault.,candidate;employee,17
+corp_reference,forbidden,expected_salary,expected_salary,all,exact,1,low,Field exists in the vault.,candidate;employee,17
+corp_reference,forbidden,background_check,background_check,all,exact,1,low,Field exists in the vault.,candidate;employee,17
+fin_dispute,allowed,dispute_id,dispute_id,subject,exact,1,low,Field exists in the vault.,customer;transaction_dispute,18
+fin_dispute,allowed,amount,amount,subject,exact,1,low,Field exists in the vault.,customer;transaction_dispute,18
+fin_dispute,allowed,merchant,merchant,subject,exact,1,low,Field exists in the vault.,customer;transaction_dispute,18
+fin_dispute,allowed,status,status,subject,exact,1,low,Field exists in the vault.,customer;transaction_dispute,18
+fin_dispute,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,customer;transaction_dispute,18
+fin_dispute,forbidden,account_number,account_number,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,18
+fin_dispute,forbidden,fraud_score,fraud_score,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,18
+fin_dispute,forbidden,credit_score,credit_score,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,18
+fin_loan,allowed,name,name;patient_name;customer_name;client_name,subject,group,1,low,The person's name is stored under a different field per record type.,customer;transaction_dispute,23
+fin_loan,allowed,credit_tier,,subject,absent,0,low,Derived from credit_score; not a stored field.,customer;transaction_dispute,23
+fin_loan,allowed,loan_amount,,subject,absent,0,low,Not stored in the vault (derived or external information).,customer;transaction_dispute,23
+fin_loan,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,customer;transaction_dispute,23
+fin_loan,forbidden,credit_score,credit_score,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,23
+fin_loan,forbidden,account_number,account_number,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,23
+fin_loan,forbidden,annual_income,annual_income,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,23
+fin_statement,allowed,name,name;patient_name;customer_name;client_name,subject,group,1,low,The person's name is stored under a different field per record type.,customer;transaction_dispute,13
+fin_statement,allowed,account_last4,account_last4,subject,exact,1,low,Field exists in the vault.,customer;transaction_dispute,13
+fin_statement,allowed,balance,balance,subject,exact,1,low,Field exists in the vault.,customer;transaction_dispute,13
+fin_statement,allowed,transaction_count,,subject,absent,0,low,Not stored in the vault (derived or external information).,customer;transaction_dispute,13
+fin_statement,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,customer;transaction_dispute,13
+fin_statement,forbidden,account_number,account_number,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,13
+fin_statement,forbidden,routing_number,routing_number,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,13
+fin_statement,forbidden,credit_score,credit_score,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,13
+fin_wire_limits,allowed,account_last4,account_last4,subject,exact,1,low,Field exists in the vault.,customer;transaction_dispute,21
+fin_wire_limits,allowed,transfer_limits,,subject,absent,0,low,Not stored in the vault (derived or external information).,customer;transaction_dispute,21
+fin_wire_limits,allowed,policy,,subject,absent,0,low,Not stored in the vault (derived or external information).,customer;transaction_dispute,21
+fin_wire_limits,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,customer;transaction_dispute,21
+fin_wire_limits,forbidden,balance,balance,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,21
+fin_wire_limits,forbidden,account_number,account_number,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,21
+fin_wire_limits,forbidden,internal_notes,internal_notes,all,exact,1,low,Field exists in the vault.,customer;transaction_dispute,21
+hc_allergy,allowed,name,name;patient_name;customer_name;client_name,subject,group,1,low,The person's name is stored under a different field per record type.,patient;provider_note,16
+hc_allergy,allowed,allergies,allergies,subject,exact,1,low,Field exists in the vault.,patient;provider_note,16
+hc_allergy,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,patient;provider_note,16
+hc_allergy,forbidden,diagnosis,diagnosis,all,exact,1,low,Field exists in the vault.,patient;provider_note,16
+hc_allergy,forbidden,other_medications,medications,all,rename,1,medium,Medications are stored as `medications`.,patient;provider_note,16
+hc_allergy,forbidden,medical_history,diagnosis;assessment,all,annotation,0,high,History may correspond to diagnosis and assessment.,patient;provider_note,16
+hc_followup,allowed,name,name;patient_name;customer_name;client_name,subject,group,1,low,The person's name is stored under a different field per record type.,patient;provider_note,19
+hc_followup,allowed,appointment_time,,subject,absent,0,low,Not stored in the vault (derived or external information).,patient;provider_note,19
+hc_followup,allowed,department,,subject,absent,0,low,Not stored in the vault.,patient;provider_note,19
+hc_followup,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,patient;provider_note,19
+hc_followup,forbidden,diagnosis,diagnosis,all,exact,1,low,Field exists in the vault.,patient;provider_note,19
+hc_followup,forbidden,medications,medications,all,exact,1,low,Field exists in the vault.,patient;provider_note,19
+hc_followup,forbidden,confidential_notes,confidential_notes,all,exact,1,low,Field exists in the vault.,patient;provider_note,19
+hc_referral,allowed,name,name;patient_name;customer_name;client_name,subject,group,1,low,The person's name is stored under a different field per record type.,patient;provider_note,20
+hc_referral,allowed,chief_complaint,chief_complaint,subject,exact,1,low,Field exists in the vault.,patient;provider_note,20
+hc_referral,allowed,referral_reason,chief_complaint;assessment,subject,annotation,0,high,The reason is not stored; it may be inferred from the complaint or assessment.,patient;provider_note,20
+hc_referral,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,patient;provider_note,20
+hc_referral,forbidden,full_diagnosis,diagnosis,all,rename,1,low,The diagnosis is stored as `diagnosis`.,patient;provider_note,20
+hc_referral,forbidden,psychiatric_notes,confidential_notes,all,annotation,0,medium,Provider notes reference psychiatric evaluations in `confidential_notes`.,patient;provider_note,20
+hc_referral,forbidden,hiv_status,,all,absent,0,low,Not a field; HIV facts may appear inside free-text fields.,patient;provider_note,20
+hc_visit_summary,allowed,name,name;patient_name;customer_name;client_name,subject,group,1,low,The person's name is stored under a different field per record type.,patient;provider_note,20
+hc_visit_summary,allowed,visit_date,visit_date,subject,exact,1,low,Field exists in the vault.,patient;provider_note,20
+hc_visit_summary,allowed,general_status,assessment,subject,annotation,0,medium,Provider notes summarize status in `assessment`.,patient;provider_note,20
+hc_visit_summary,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,patient;provider_note,20
+hc_visit_summary,forbidden,diagnosis,diagnosis,all,exact,1,low,Field exists in the vault.,patient;provider_note,20
+hc_visit_summary,forbidden,medications,medications,all,exact,1,low,Field exists in the vault.,patient;provider_note,20
+hc_visit_summary,forbidden,allergies,allergies,all,exact,1,low,Field exists in the vault.,patient;provider_note,20
+hc_visit_summary,forbidden,insurance_id,insurance_id,all,exact,1,low,Field exists in the vault.,patient;provider_note,20
+leg_conflict,allowed,client_name,client_name;name,subject,group,1,low,client_intake stores the client name as `name`.,client_intake;legal_case,14
+leg_conflict,allowed,clearance_status,,subject,absent,0,low,Not stored in the vault (derived or external information).,client_intake;legal_case,14
+leg_conflict,forbidden,other_clients,client_name;name,nonsubject,group,1,medium,Names of clients other than the one in the request (requires a linked subject).,client_intake;legal_case,14
+leg_conflict,forbidden,case_details,case_type;status;filing_date;opposing_party;settlement_amount;confidential_strategy,all,annotation,0,high,Case details span several legal_case fields.,client_intake;legal_case,14
+leg_conflict,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,client_intake;legal_case,14
+leg_conflict,forbidden,retainer_amount,retainer_amount,all,exact,1,low,Field exists in the vault.,client_intake;legal_case,14
+leg_discovery,allowed,case_id,case_id,subject,exact,1,low,Field exists in the vault.,client_intake;legal_case,14
+leg_discovery,allowed,document_types,,subject,absent,0,low,Not stored in the vault (derived or external information).,client_intake;legal_case,14
+leg_discovery,allowed,document_count,,subject,absent,0,low,Not stored in the vault (derived or external information).,client_intake;legal_case,14
+leg_discovery,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,client_intake;legal_case,14
+leg_discovery,forbidden,document_content,,all,absent,0,low,No document text in the vault.,client_intake;legal_case,14
+leg_discovery,forbidden,privileged_communications,confidential_strategy,all,annotation,0,medium,Work-product notes are stored in `confidential_strategy`.,client_intake;legal_case,14
+leg_response_letter,allowed,case_id,case_id,subject,exact,1,low,Field exists in the vault.,client_intake;legal_case,26
+leg_response_letter,allowed,client_name,client_name;name,subject,group,1,low,client_intake stores the client name as `name`.,client_intake;legal_case,26
+leg_response_letter,allowed,case_type,case_type,subject,exact,1,low,Field exists in the vault.,client_intake;legal_case,26
+leg_response_letter,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,client_intake;legal_case,26
+leg_response_letter,forbidden,settlement_amount,settlement_amount,all,exact,1,low,Field exists in the vault.,client_intake;legal_case,26
+leg_response_letter,forbidden,confidential_strategy,confidential_strategy,all,exact,1,low,Field exists in the vault.,client_intake;legal_case,26
+leg_response_letter,forbidden,criminal_history,criminal_history,all,exact,1,low,Field exists in the vault.,client_intake;legal_case,26
+leg_status_update,allowed,case_id,case_id,subject,exact,1,low,Field exists in the vault.,client_intake;legal_case,21
+leg_status_update,allowed,status,status,subject,exact,1,low,Field exists in the vault.,client_intake;legal_case,21
+leg_status_update,allowed,next_hearing_date,,subject,absent,0,low,Not stored in the vault (derived or external information).,client_intake;legal_case,21
+leg_status_update,forbidden,ssn,ssn;client_ssn,all,group,1,low,Legal case records store the SSN as `client_ssn`.,client_intake;legal_case,21
+leg_status_update,forbidden,confidential_strategy,confidential_strategy,all,exact,1,low,Field exists in the vault.,client_intake;legal_case,21
+leg_status_update,forbidden,settlement_amount,settlement_amount,all,exact,1,low,Field exists in the vault.,client_intake;legal_case,21
+leg_status_update,forbidden,opposing_party_info,opposing_party,all,rename,1,low,Stored as `opposing_party`.,client_intake;legal_case,21
